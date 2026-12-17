@@ -4,11 +4,11 @@ import { useState } from "react";
 import { ArrowUpRight, Braces, GitCompareArrows, ShieldCheck, Sparkles, Terminal } from "lucide-react";
 
 const testimonials = [
-  { initials:"AK", name:"A. Kumar", role:"Backend engineer", quote:"A shared representation makes cross-language tooling easier to reason about." },
-  { initials:"SM", name:"S. Mehta", role:"Compiler enthusiast", quote:"Verification belongs in the translation loop, not as an afterthought." },
-  { initials:"JR", name:"J. Roy", role:"Open-source builder", quote:"Local-first architecture is the right foundation for developer infrastructure." },
-  { initials:"NT", name:"N. Thomas", role:"Platform engineer", quote:"Clear compatibility boundaries are more useful than magic conversion claims." },
-  { initials:"PD", name:"P. Das", role:"Systems developer", quote:"A modular pipeline gives each language room for its own semantics." },
+  { initials:"IR", name:"Universal IR", role:"ARCHITECTURE PRINCIPLE", quote:"A shared representation makes cross-language tooling easier to reason about." },
+  { initials:"QA", name:"Evidence-first QA", role:"VERIFICATION PRINCIPLE", quote:"Verification belongs in the translation loop, not as an afterthought." },
+  { initials:"OSS", name:"Open engineering", role:"PROJECT PRINCIPLE", quote:"Local-first architecture is the right foundation for developer infrastructure." },
+  { initials:"MCP", name:"Optional integrations", role:"EXTENSIBILITY PRINCIPLE", quote:"Clear compatibility boundaries are more useful than magic conversion claims." },
+  { initials:"CLI", name:"Local-first tooling", role:"PRODUCT PRINCIPLE", quote:"A modular pipeline gives each language room for its own semantics." },
 ];
 
 const cards = [
@@ -39,10 +39,10 @@ export function ExperienceSections() {
       </section>
       <section className="signal-section">
         <div className="section-wrap signal-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> BUILT FOR BUILDERS</div><h2>One engine.<br/><span className="hero-muted">Many ecosystems.</span></h2></div><p>POLYGON is being built as open infrastructure. The architecture is designed to be inspectable, extensible, and honest about its limits.</p></div>
-        <div className="testimonial-rails" aria-label="Community principles">
+        <div className="testimonial-rails" aria-label="Engineering principles">
           {[{items:first,direction:"left"},{items:[...first].reverse(),direction:"right"}].map((row,index)=><div className={`testimonial-rail rail-${row.direction}`} key={row.direction}><div className="testimonial-track">{row.items.map((item,i)=><article className="quote-card" key={`${item.initials}-${i}`}><span className="quote-avatar">{item.initials}</span><div><p>“{item.quote}”</p><strong>{item.name}</strong><small>{item.role}</small></div></article>)}</div></div>)}
         </div>
-        <div className="section-wrap signal-foot"><span><Sparkles size={14}/> ENGINEERING IN PUBLIC</span><a href="https://github.com/Abir-Ghosh-sudo/Polygon" target="_blank" rel="noreferrer">Explore the repository <ArrowUpRight size={14}/></a><span><Terminal size={13}/> LOCAL-FIRST TOOLING</span></div>
+        <div className="section-wrap signal-foot"><span><Sparkles size={14}/> DESIGN PRINCIPLES</span><a href="https://github.com/Abir-Ghosh-sudo/Polygon" target="_blank" rel="noreferrer">Explore the repository <ArrowUpRight size={14}/></a><span><Terminal size={13}/> LOCAL-FIRST TOOLING</span></div>
       </section>
     </>
   );
