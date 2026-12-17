@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-@import "tailwindcss";
 
 :root{--bg:#08090b;--panel:#0d0f12;--panel2:#111419;--line:#20242a;--muted:#858b95;--text:#f2f3f4;--white:#fff;--lime:#d4f36a;--cyan:#8ad8d0;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
 *{box-sizing:border-box}
