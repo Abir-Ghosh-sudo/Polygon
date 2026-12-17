@@ -1,56 +1,67 @@
 # POLYGON Website
 
-This directory is reserved for the separate POLYGON web application. It is intentionally independent from the core translation engine and CLI.
+A standalone Next.js + TypeScript web application for the POLYGON product experience. It lives separately from the translation engine and CLI.
 
-## Product boundary
+## Current UI
+
+The first website implementation includes:
+- Editorial-style dark landing page and responsive navigation.
+- POLYGON brand identity and universal-IR visual.
+- Platform capabilities and four-stage translation pipeline.
+- Six-language overview and 30-route scope explanation.
+- Interactive language-selection workspace preview.
+- Local-first/security principles and links to engineering documentation.
+
+The workspace currently uses illustrative sample snippets. It is **not connected to a running translation engine yet** and does not claim to perform live code translation.
+
+## Run locally
+
+Requirements: Node.js 20.9+.
+
+```bash
+cd website
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+Production build:
+
+```bash
+npm run build
+npm run start
+```
+
+## Deployment boundary
+
+The website can be deployed independently from this folder as a Next.js application. For a Node-compatible host, set the project/root directory to `website`, install dependencies with `npm install`, build with `npm run build`, and start with `npm run start`.
+
+The public marketing/docs experience can be hosted independently. Live translation features will additionally require the POLYGON local engine and local API to be installed and running on the user's machine. A hosted website alone cannot perform local compilation or verification. The browser UI will need a carefully secured connection to the local API when that integration is implemented.
+
+For static export or a specific edge platform, configure the appropriate Next.js adapter and verify compatibility before deployment; this project currently uses the standard Next.js server build.
+
+## Architecture boundary
 
 - The CLI and local engine remain the primary product.
-- The website is an optional local web interface and documentation surface.
-- Core translation must work if this directory is absent or the web application is not installed.
-- The local API is the boundary between the UI and engine; the browser must not execute arbitrary compiler commands itself.
-
-## Planned stack
-
-- Next.js
-- TypeScript
-- React
-- Accessible, responsive UI components
-- Local API client for communicating with the POLYGON local service
+- The website is an optional user interface and documentation surface.
+- Core translation must work if this directory is absent.
+- The browser must never execute arbitrary compiler commands itself.
 
 ## Planned application areas
 
-- **Dashboard:** recent projects, translation jobs, verification summaries.
-- **Translator:** source/target selection, editor, generated output, diagnostics.
-- **Compatibility:** per-route and per-feature support matrix.
-- **Verification:** compile/test evidence, execution logs, mismatch details.
-- **Projects:** local project history and artifact navigation.
-- **Settings:** installed toolchains, local runtime settings, optional integrations.
-- **Documentation:** architecture, CLI, IR, language support, security, and contribution guides.
-
-## Initial directory proposal
-
-```text
-website/
-├── README.md
-├── package.json
-├── next.config.ts
-├── tsconfig.json
-├── public/
-└── src/
-    ├── app/
-    ├── components/
-    ├── features/
-    ├── lib/
-    ├── hooks/
-    └── styles/
-```
+- Dashboard and recent projects.
+- Translator editor with source/target selection.
+- Compatibility matrix and feature-level support.
+- Verification evidence and diagnostics.
+- Project and artifact navigation.
+- Settings for installed toolchains and optional integrations.
+- Documentation for architecture, CLI, IR, language support, and security.
 
 ## Security requirements
 
-- Connect to loopback local API by default.
+- Connect to a loopback local API by default.
 - Do not store provider secrets in browser local storage.
 - Clearly show when optional external AI/MCP integrations are active.
 - Treat source code, compiler diagnostics, and generated output as untrusted display content.
 - Do not expose arbitrary filesystem or shell execution through UI endpoints.
-
-The actual Next.js application will be added here in a later implementation phase; this folder currently defines its boundary and intended structure.
