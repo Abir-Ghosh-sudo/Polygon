@@ -252,3 +252,14 @@ main{background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px
  .stack-card-content{min-height:0;padding:25px 0;display:block}
  .stack-art{display:none}
 }
+
+@property --cta-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes cta-border-spin{to{--cta-angle:360deg}}
+@keyframes text-shimmer{to{background-position:200% center}}
+@keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-copy{animation:rise-in 1s cubic-bezier(.23,1,.32,1) both}
+.hero h1 .hero-muted{background:linear-gradient(90deg,#a78bfa 0%,#fff 42%,#fff 58%,#22d3ee 100%);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:text-shimmer 7s linear infinite}
+.hero-actions .primary-button{border:1px solid transparent;background:linear-gradient(#f5f3ff,#f5f3ff) padding-box,conic-gradient(from var(--cta-angle),#8b5cf6,#22d3ee,#8b5cf6) border-box;animation:cta-border-spin 4s linear infinite}
+.hero-actions .primary-button:hover{background:linear-gradient(#ddd6fe,#ddd6fe) padding-box,conic-gradient(from var(--cta-angle),#8b5cf6,#22d3ee,#8b5cf6) border-box}
+.stack-card{transition:transform .7s cubic-bezier(.23,1,.32,1),border-color .7s cubic-bezier(.23,1,.32,1),box-shadow .7s cubic-bezier(.23,1,.32,1)}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero h1 .hero-muted,.hero-actions .primary-button{animation:none!important}}
