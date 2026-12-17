@@ -57,7 +57,8 @@ export default function Home() {
         <div className="header-actions"><a className="github-link" href="https://github.com/Abir-Ghosh-sudo/Polygon" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a><a className="header-cta" href="#playground">Explore preview <ArrowRight size={14} /></a></div>
       </header>
 
-      <section className="hero section-wrap">\n        <LightRays raysOrigin="top-center" raysColor="#8b5cf6" raysSpeed={0.55} lightSpread={1.2} rayLength={1.7} followMouse mouseInfluence={0.12} noiseAmount={0.018} distortion={0.025} />
+      <section className="hero section-wrap">
+        <LightRays raysOrigin="top-center" raysColor="#8b5cf6" raysSpeed={0.55} lightSpread={1.2} rayLength={1.7} followMouse mouseInfluence={0.12} noiseAmount={0.018} distortion={0.025} />
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-line" /> UNIVERSAL CODE TRANSLATION & VERIFICATION</div>
           <h1>Code has no<br /> <span className="hero-muted">language barrier.</span></h1>
@@ -87,7 +88,9 @@ export default function Home() {
         <div className="capability-grid">{capabilities.map((item) => { const Icon = item.icon; return <article className="capability-card" key={item.number}><div className="card-top"><span>{item.number} / CAPABILITY</span><Icon size={19} /></div><h3>{item.title}</h3><p>{item.body}</p><div className="card-line" /></article>; })}</div>
       </section>
 
-      <ExperienceSections />\n\n      <section className="workflow-section" id="how-it-works">
+      <ExperienceSections />
+
+      <section className="workflow-section" id="how-it-works">
         <div className="section-wrap">
           <div className="section-heading workflow-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> UNDER THE HOOD</div><h2>Four stages.<br /><span className="hero-muted">One coherent pipeline.</span></h2></div><p>A modular engine connects language-specific compiler frontends and backends through a versioned, language-agnostic representation.</p></div>
           <div className="pipeline">{steps.map((step, index) => { const Icon = step.icon; return <article className="pipeline-step" key={step.title}><div className="pipeline-top"><span>0{index + 1}</span><Icon size={20} /></div><h3>{step.title}</h3><p>{step.detail}</p>{index < steps.length - 1 && <ChevronRight className="pipeline-arrow" size={18} />}</article>; })}</div>
