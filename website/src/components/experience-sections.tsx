@@ -12,12 +12,9 @@ const testimonials = [
 ];
 
 const cards = [
-  { n:"01", tag:"SEMANTIC FOUNDATION", title:"Preserve meaning,
-not just syntax.", body:"A versioned Universal IR gives every language a shared semantic contract.", icon:Braces, metric:"06 / FRONTENDS" },
-  { n:"02", tag:"PROOF-DRIVEN OUTPUT", title:"Generated code
-must earn trust.", body:"Compile, execute in isolation, compare behavior, and report what was actually verified.", icon:ShieldCheck, metric:"VERIFY / EVERY ROUTE" },
-  { n:"03", tag:"OPEN INTEGRATION", title:"Bring the tools
-you already use.", body:"Optional MCP and CLI adapters connect external agents without making AI a core dependency.", icon:GitCompareArrows, metric:"MCP / OPTIONAL" },
+  { n:"01", tag:"SEMANTIC FOUNDATION", title:"Preserve meaning,\\nnot just syntax.", body:"A versioned Universal IR gives every language a shared semantic contract.", icon:Braces, metric:"06 / FRONTENDS" },
+  { n:"02", tag:"PROOF-DRIVEN OUTPUT", title:"Generated code\\nmust earn trust.", body:"Compile, execute in isolation, compare behavior, and report what was actually verified.", icon:ShieldCheck, metric:"VERIFY / EVERY ROUTE" },
+  { n:"03", tag:"OPEN INTEGRATION", title:"Bring the tools\\nyou already use.", body:"Optional MCP and CLI adapters connect external agents without making AI a core dependency.", icon:GitCompareArrows, metric:"MCP / OPTIONAL" },
 ];
 
 export function ExperienceSections() {
@@ -33,7 +30,7 @@ export function ExperienceSections() {
         <div className="stack-stage">
           {cards.map((card,index)=>{const Icon=card.icon;return <article className={`stack-card stack-card-${index+1} ${active===index?"is-active":""}`} key={card.n} onMouseEnter={()=>setActive(index)}>
             <div className="stack-card-meta"><span>POLYGON / PRINCIPLE {card.n}</span><span>{card.tag}</span></div>
-            <div className="stack-card-content"><div><span className="stack-icon"><Icon size={22}/></span><h3>{card.title.split("\n").map((line,i)=><span key={i}>{line}</span>)}</h3><p>{card.body}</p><span className="stack-metric">{card.metric}</span></div><div className="stack-art" aria-hidden="true"><div className="stack-art-ring ring-a"/><div className="stack-art-ring ring-b"/><div className="stack-art-core"><Icon size={40}/></div><span className="stack-art-label">0{index+1} / 03</span></div></div>
+            <div className="stack-card-content"><div><span className="stack-icon"><Icon size={22}/></span><h3>{card.title.split("\\n").map((line,i)=><span key={i}>{line}</span>)}</h3><p>{card.body}</p><span className="stack-metric">{card.metric}</span></div><div className="stack-art" aria-hidden="true"><div className="stack-art-ring ring-a"/><div className="stack-art-ring ring-b"/><div className="stack-art-core"><Icon size={40}/></div><span className="stack-art-label">0{index+1} / 03</span></div></div>
           </article>})}
         </div>
       </section>
