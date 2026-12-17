@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownUp, ArrowRight, Check, ChevronDown, Copy, Play, Sparkles } from "lucide-react";
+import { ArrowDownUp, ArrowRight, Check, ChevronDown, Copy, Sparkles } from "lucide-react";
 
 const languages = ["Python", "C++", "Rust", "Java", "JavaScript", "Go"] as const;
 type Language = (typeof languages)[number];
