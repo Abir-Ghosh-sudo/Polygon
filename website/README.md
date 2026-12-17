@@ -1,18 +1,26 @@
 # POLYGON Website
 
-A standalone Next.js + TypeScript web application for the POLYGON product experience. It lives separately from the translation engine and CLI.
+A standalone Next.js + TypeScript experience for POLYGON. The website is an optional interface and documentation surface; the CLI and local translation engine remain the core product.
+
+## Design system
+
+- Near-black editorial canvas with violet and cyan as the primary accents; emerald is reserved for operational/status indicators.
+- Instrument Serif for large editorial headings and brand moments; Inter for UI and body text; DM Mono for technical labels.
+- Interactive OGL/WebGL LightRays hero background with pointer response.
+- Ambient orbital language map, floating language nodes, and restrained entrance/hover motion.
+- Scroll-stacking principle cards and two opposing, edge-masked marquee rails.
+- Reduced-motion mode turns the animated rails into a readable static layout and removes the sticky stacking mechanic.
+- Responsive layout designed to reflow for narrow screens.
 
 ## Current UI
 
-The first website implementation includes:
-- Editorial-style dark landing page and responsive navigation.
-- POLYGON brand identity and universal-IR visual.
-- Platform capabilities and four-stage translation pipeline.
-- Six-language overview and 30-route scope explanation.
+- Landing page, product architecture, pipeline, six-language scope and 30-route overview.
 - Interactive language-selection workspace preview.
-- Local-first/security principles and links to engineering documentation.
+- Stacking cards explaining the core product principles.
+- Motion rails containing POLYGON design principles (not customer testimonials).
+- Local-first/security principles and engineering documentation links.
 
-The workspace currently uses illustrative sample snippets. It is **not connected to a running translation engine yet** and does not claim to perform live code translation.
+The workspace uses illustrative sample snippets. It is **not connected to a running translation engine yet** and does not claim to perform live code translation.
 
 ## Run locally
 
@@ -35,33 +43,20 @@ npm run start
 
 ## Deployment boundary
 
-The website can be deployed independently from this folder as a Next.js application. For a Node-compatible host, set the project/root directory to `website`, install dependencies with `npm install`, build with `npm run build`, and start with `npm run start`.
+Deploy this folder independently as a Next.js application. Set the deployment root directory to `website`, install dependencies with `npm install`, build with `npm run build`, and use `npm run start` on a Node-compatible host.
 
-The public marketing/docs experience can be hosted independently. Live translation features will additionally require the POLYGON local engine and local API to be installed and running on the user's machine. A hosted website alone cannot perform local compilation or verification. The browser UI will need a carefully secured connection to the local API when that integration is implemented.
-
-For static export or a specific edge platform, configure the appropriate Next.js adapter and verify compatibility before deployment; this project currently uses the standard Next.js server build.
+For Cloudflare, configure the compatible OpenNext adapter and verify the build against the selected Workers runtime. The website folder is the deployment target for the web frontend, but a hosted website alone cannot compile or verify local source code. Live translation requires the POLYGON local engine and a secured local API connection on the user's machine.
 
 ## Architecture boundary
 
-- The CLI and local engine remain the primary product.
-- The website is an optional user interface and documentation surface.
 - Core translation must work if this directory is absent.
-- The browser must never execute arbitrary compiler commands itself.
-
-## Planned application areas
-
-- Dashboard and recent projects.
-- Translator editor with source/target selection.
-- Compatibility matrix and feature-level support.
-- Verification evidence and diagnostics.
-- Project and artifact navigation.
-- Settings for installed toolchains and optional integrations.
-- Documentation for architecture, CLI, IR, language support, and security.
+- The browser must not execute arbitrary compiler commands.
+- The local API should bind to loopback by default and validate origin, permissions, and requests.
+- Never store provider secrets in browser local storage.
+- Optional AI/MCP integrations must be clearly disclosed to the user.
 
 ## Security requirements
 
-- Connect to a loopback local API by default.
-- Do not store provider secrets in browser local storage.
-- Clearly show when optional external AI/MCP integrations are active.
 - Treat source code, compiler diagnostics, and generated output as untrusted display content.
 - Do not expose arbitrary filesystem or shell execution through UI endpoints.
+- Keep external AI/provider credentials out of frontend bundles.
