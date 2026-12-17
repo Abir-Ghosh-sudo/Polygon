@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 
 :root{--bg:#08090b;--panel:#0d0f12;--panel2:#111419;--line:#20242a;--muted:#858b95;--text:#f2f3f4;--white:#fff;--lime:#d4f36a;--cyan:#8ad8d0;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
 *{box-sizing:border-box}
@@ -114,7 +114,6 @@ h2{font:500 clamp(38px,4.4vw,55px)/1.06 var(--display);letter-spacing:-.065em;ma
 
 /* POLYGON motion layer — restrained violet/cyan on a near-black canvas */
 :root{--bg:#030303;--panel:#0a0a0d;--panel2:#101015;--line:rgba(255,255,255,.09);--muted:#92909f;--text:#f7f6fb;--lime:#a78bfa;--cyan:#22d3ee;--sans:'Inter',system-ui,sans-serif;--display:'Instrument Serif',Georgia,serif;--mono:'DM Mono',monospace}
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 body{background:#030303}
 main{background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);background-size:64px 64px}
 .announcement{background:#08070c;border-color:#ffffff12;color:#b8b1c8}
