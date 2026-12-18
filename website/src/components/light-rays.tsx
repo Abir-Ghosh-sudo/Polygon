@@ -44,7 +44,7 @@ export function LightRays({
     let frame = 0;
     let observer: ResizeObserver | undefined;
     let pointer = { x: 0.5, y: 0.5 };
-    let smooth = { x: 0.5, y: 0.5 };
+    const smooth = { x: 0.5, y: 0.5 };
     let disposed = false;
 
     const init = () => {
@@ -109,8 +109,7 @@ export function LightRays({
       frame=requestAnimationFrame(draw);
       return ()=>{element.removeEventListener("pointermove",move);};
     };
-    let removePointer:(()=>void)|undefined;
-    removePointer=init();
+    const removePointer = init();
     return ()=>{disposed=true;cancelAnimationFrame(frame);observer?.disconnect();removePointer?.();renderer?.gl.getExtension("WEBGL_lose_context")?.loseContext();element.replaceChildren();};
   },[raysOrigin,raysColor,raysSpeed,lightSpread,rayLength,followMouse,mouseInfluence,noiseAmount,distortion]);
 
